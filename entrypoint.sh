@@ -21,7 +21,7 @@ NODE_3=""
 NODE_4=""
 INTERFACE=""
 RESET_DAY="1"
-CONNECTION_MODE="auto"
+CONNECTION_MODE="${CONNECTION_MODE:-http}"
 PING_MODE="tcp"
 UA="cfsm"
 AUTO_UPDATE="0"
@@ -30,4 +30,5 @@ ACCOUNT_SCOPE="auto"
 CONF
 chmod 600 /data/config.conf
 python3 /health.py &
-exec /usr/local/bin/cf-probe run -config=/data/config.conf -debug=0
+/usr/local/bin/cf-probe run -config=/data/config.conf -debug=0 > /data/probe.log 2>&1 &
+wait
